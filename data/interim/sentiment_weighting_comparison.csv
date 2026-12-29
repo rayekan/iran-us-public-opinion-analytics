@@ -1,0 +1,4 @@
+﻿model_sentiment,comment_weighted,video_weighted
+negative,59.62,59.32
+neutral,16.53,16.21
+positive,23.84,24.47

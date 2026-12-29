@@ -1,0 +1,3 @@
+event_group,weeks,comments,negative,neutral,positive,average_weekly_negative_pct,negative_pct,positive_pct,neutral_pct
+Weeks with events,11,5407,3191,993,1223,52.79748442845753,59.01609025337525,22.61882744590346,18.365082300721287
+Weeks without recorded events,15,8497,5099,1306,2092,55.493363315363894,60.00941508767801,24.620454277980464,15.370130634341534

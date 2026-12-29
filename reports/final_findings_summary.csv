@@ -1,0 +1,7 @@
+analysis,finding,key_result,sample_size
+Overall sentiment,Negative sentiment was dominant,59.62% negative,13904
+Language comparison,English had the highest negative share,"EN 64.40%, FA 59.60%, AR 50.89%",13904
+Later reactions,Later comments showed a higher negative share,64.52% negative vs 59.62%,5054
+Confidence sensitivity,Negative share increased after confidence filtering,65.16% among high-confidence predictions,9773
+Economic indicators,Brent association was sensitive to weekly sample size,r=-0.5185; reduced to -0.3584,25
+Political and military events,Event weeks did not show higher negative sentiment,59.02% vs 60.01%,13904

@@ -1,0 +1,4 @@
+﻿model_sentiment,all_comments,high_confidence_only
+negative,59.62,65.16
+positive,23.84,24.53
+neutral,16.53,10.31

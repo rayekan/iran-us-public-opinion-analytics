@@ -1,0 +1,33 @@
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.py[cod]
+
+# Raw research data - do not publish
+data/raw/
+
+# Comment-level data and potentially identifying records
+data/interim/youtube_comments/
+data/interim/youtube_comments.csv
+data/interim/youtube_comments_with_language.csv
+data/interim/youtube_first_page_comments.csv
+data/interim/*sample*.csv
+data/interim/stance_detection_test_sample.csv
+data/processed/youtube_sentiment_predictions.csv
+
+# Local model and runtime artifacts
+.cache/
+.ipython/
+
+# Local editor and temporary files
+.virtual_documents/
+.vscode/
+
+# Files containing identifiable YouTube metadata or comment text
+data/interim/channel_comment_counts.csv
+data/interim/sentiment_model_validation_results.csv
+data/interim/stance_model_comparison_60.csv
+data/interim/video_comment_counts.csv
+data/interim/youtube_collection_test_results.csv
