@@ -31,3 +31,4 @@ data/interim/sentiment_model_validation_results.csv
 data/interim/stance_model_comparison_60.csv
 data/interim/video_comment_counts.csv
 data/interim/youtube_collection_test_results.csv
+data/interim/sentiment_validation_sample_approved.csv

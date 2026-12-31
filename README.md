@@ -1,89 +1,107 @@
-# Iran–US Conflict: Social Media Sentiment Analysis
+# Iran–US Conflict: Multilingual YouTube Sentiment Analysis
 
 ## Project Overview
 
-This project examines sentiment expressed in YouTube comments about the Iran–US conflict between 28 February and 21 August 2026.
+This project examines sentiment expressed in YouTube comments associated with the Iran–United States conflict between 28 February and 21 August 2026.
 
-The study compares English-, Persian-, and Arabic-language discussions and explores how sentiment patterns relate to selected political, military, diplomatic, and economic developments.
+It compares English-, Persian-, and Arabic-language discussions and explores how expressed sentiment varied across language groups and over time, including in relation to selected geopolitical and economic developments.
+
+The study uses multilingual sentiment classification and descriptive statistical analysis. It focuses on expressed textual sentiment rather than inferring users' political positions or national identities.
 
 ## Research Question
 
-How did sentiment expressed in social media discussions about the Iran–US conflict vary over the study period, and what differences can be observed across English-, Persian-, and Arabic-language discussions?
+How did sentiment expressed in YouTube discussions associated with the Iran–United States conflict vary over the observation period, and what differences can be observed across English-, Persian-, and Arabic-language comments?
 
 ## Data and Scope
 
 - **Platform:** YouTube
 - **Collection method:** YouTube Data API v3
-- **Videos selected:** 106 videos published during the study period
-- **Comments collected:** 22,442 top-level comments
-- **Comments classified for sentiment:** 18,958 English, Persian, and Arabic comments
-- **Core-period comments:** 13,904 comments published between 28 February and 21 August 2026
-- **Later reactions:** 5,054 comments published after the core period
+- **Videos selected:** 106
+- **Videos contributing comments:** 105
+- **Unique top-level comments collected:** 22,442
+- **Comments classified in the three target languages:** 18,958
+- **Core-period comments:** 13,904
+- **Supplementary later-period comments:** 5,054
+- **Core observation period:** 28 February–21 August 2026
 
-Videos were selected based on relevant search queries and their publication dates. Comment collection was limited to a maximum of five API pages per video. The API returned comments in newest-first order; therefore, the collected comments are not a random or complete sample.
+Video selection was based on relevant search queries and publication dates. Comment collection was limited to a maximum of five API pages per video. The API returned comments in newest-first order; therefore, the collected comments do not constitute a random or complete sample.
 
-Only top-level comments were collected. Replies were not comprehensively retrieved.
+Only top-level comments were collected. Replies were not systematically retrieved.
 
 ## Methodology
 
-1. **Video discovery:** Identify relevant YouTube videos published during the study period.
-2. **Data collection:** Retrieve public top-level comments using the official YouTube Data API v3.
-3. **Preprocessing:** Clean comment text, preserve timestamps, and detect language.
-4. **Sentiment classification:** Apply a multilingual transformer model to classify comments as negative, neutral, or positive.
-5. **Comparative analysis:** Examine sentiment by language and over time, including monthly and weekly patterns.
-6. **Robustness checks:** Compare results across confidence thresholds and alternative weighting approaches.
-7. **Contextual analysis:** Compare sentiment patterns with selected political, military, diplomatic, and economic developments.
+The research workflow consisted of the following stages:
 
-Sentiment and political stance are treated as different concepts. Experimental stance-classification models showed systematic bias, so their predictions were excluded from the main findings.
+1. **Video discovery:** Identify relevant YouTube videos using predefined search criteria.
+2. **Comment collection:** Retrieve publicly available top-level comments through the official YouTube Data API v3.
+3. **Preprocessing:** Clean comment text, preserve relevant metadata and timestamps, and detect language.
+4. **Sentiment classification:** Apply a multilingual transformer model to classify comments as negative, neutral, or positive.
+5. **Descriptive analysis:** Examine overall sentiment distributions and differences across languages and time periods.
+6. **Robustness and sensitivity analysis:** Examine alternative confidence thresholds and aggregation approaches.
+7. **Contextual analysis:** Explore relationships between sentiment patterns and selected geopolitical events, internet restrictions, and economic indicators.
+8. **Exploratory validation:** Compare model predictions against a small AI-assisted reference sample reviewed and approved by the researcher.
+
+Sentiment and political stance are treated as distinct concepts. Experimental stance-classification results were excluded from the principal findings because of concerns about classification reliability and construct validity.
 
 ## Models and Tools
 
-- **Sentiment analysis:** `Horizon-Labs/multilingual-sentiment-base`
+- **Sentiment classification:** `Horizon-Labs/multilingual-sentiment-base`
 - **Language detection:** `langdetect`
 - **Experimental stance classification:** `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7`
 - **Data collection:** YouTube Data API v3
 - **Programming language:** Python
-- **Main analytical environment:** Jupyter Notebook
+- **Analytical environment:** Jupyter Notebook
+- **Data analysis and visualisation:** Python-based analytical and plotting libraries
 
-The stance-classification model was tested experimentally but excluded from the main findings because of systematic classification bias.
+The stance-classification model was tested experimentally but excluded from the main findings.
 
 ## Main Findings
 
-- Negative sentiment represented **59.62%** of core-period classified comments.
-- English-language comments had the highest negative share (**64.40%**), followed by Persian (**59.60%**) and Arabic (**50.89%**).
-- Later reactions had a higher negative share (**64.52%**) than comments published during the core period.
-- Among high-confidence predictions, the negative share was **65.16%**.
-- The observed association between Brent crude prices and weekly negative sentiment was not robust to excluding low-volume weeks.
-- Weeks containing selected political or military events did not show a higher negative share than weeks without recorded events.
+- Negative sentiment accounted for **59.62%** of the 13,904 comments in the core-period analysis.
+- English-language comments had the highest negative sentiment share (**64.40%**), followed by Persian (**59.60%**) and Arabic (**50.89%**).
+- The supplementary later-period sample had a negative sentiment share of **64.52%**.
+- Among predictions with a model confidence score of at least 0.70, negative sentiment accounted for **65.16%**.
+- Brent crude oil prices initially showed a negative association with weekly negative sentiment, but this relationship weakened and lost statistical significance in the low-volume sensitivity analysis.
+- Weeks containing selected geopolitical events did not demonstrate a higher negative sentiment share than weeks without recorded events.
+
+These findings are descriptive and exploratory. They should not be interpreted as representative measurements of national public opinion or as evidence of causal relationships.
 
 ## Limitations
 
 - YouTube commenters are not representative of the Iranian, American, or global public.
-- Video selection, channel audiences, and API collection limits may introduce selection bias.
-- The five-page collection cap and newest-first ordering mean that comments are not a random sample.
+- Video selection, channel audiences, platform recommendation systems, and API collection limits may introduce selection bias.
+- The five-page collection cap and newest-first ordering mean that the collected comments are not a random sample.
 - The main analysis covers top-level comments only.
 - Language detection may be less reliable for short comments, slang, and mixed-language text.
-- Sentiment classification measures textual tone, not political support for Iran or the United States.
-- The validation labels were provisionally reviewed with model assistance and do not constitute an independent human gold standard.
-- Economic and event comparisons are exploratory and do not establish causal relationships.
-- Persian-language comments should not be treated as synonymous with Iranian users. Nationality or residence cannot be inferred from language alone.
+- Sentiment classification measures expressed textual tone, not political support for Iran, the United States, or other actors.
+- The exploratory validation sample consisted of 90 comments. Its AI-assisted reference labels were reviewed and approved by the researcher but do not constitute an independent human-annotated gold standard.
+- Model confidence scores were not independently calibrated probabilities of correctness.
+- Economic and geopolitical event comparisons are exploratory and do not establish causal relationships.
+- Persian-language comments cannot automatically be attributed to users residing in Iran. Nationality and geographical origin cannot be inferred from language alone.
 
 ## Repository Structure
 
 ```text
 iran-us-public-opinion-analytics/
-├── config/                  # Project configuration
 ├── data/
-│   ├── interim/             # Intermediate and aggregated data
-│   ├── processed/           # Processed analytical outputs
-│   └── raw/                 # Raw data (excluded from public repository)
-├── docs/                    # Research documentation
-├── notebooks/               # Jupyter notebooks
-├── reports/                 # Figures and summary results
-├── src/                     # Reusable Python modules
-├── tests/                   # Tests
+│   ├── raw/                 # Raw collection data
+│   ├── interim/             # Intermediate datasets and analytical results
+│   └── processed/           # Processed data and sentiment predictions
+├── docs/
+│   └── PROJECT_DOCUMENTATION.md
+├── notebooks/               # Data exploration and API notebooks
+├── outputs/
+│   ├── figures/             # Final analytical figures
+│   └── reports/             # Supplementary analytical CSV outputs
+├── reports/
+│   ├── research_report.md   # Full research report
+│   └── final_findings_summary.csv
+├── src/
+│   ├── analysis/             # Analytical modules
+│   └── visualization/        # Figure-generation modules
 ├── .gitignore
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
 ## Installation and Reproducibility
@@ -125,4 +143,19 @@ Never publish your API key or `.env` file.
 jupyter lab
 ```
 
-Open the notebooks in the `notebooks/` directory and run the analysis.
+The notebooks in `notebooks/` contain the project's exploratory and data-collection workflows.
+
+### 6. Run the main analytical script
+
+After preparing the required processed sentiment predictions, run:
+
+```bash
+python -m src.analysis.run_analysis
+```
+
+This command runs the analytical stage. It does not independently collect YouTube comments or perform sentiment-model inference from raw data.
+
+## Documentation
+
+- `docs/PROJECT_DOCUMENTATION.md` — technical documentation covering the project workflow, data processing, NLP methodology, statistical analysis, findings, limitations, and reproducibility.
+- `reports/research_report.md` — the complete research report, including empirical findings, interpretation, and methodological limitations.
